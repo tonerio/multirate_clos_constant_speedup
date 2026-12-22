@@ -1,0 +1,21 @@
+name = "multirate_clos_constant_speedup"
+version = "1.0.0"
+defaultTargets = ["MultirateClos", "Challenge", "Solution"]
+moreLeanArgs = ["-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MultirateClos"
+globs = ["MultirateClos.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

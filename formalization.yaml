@@ -1,0 +1,344 @@
+version: "v0.4"
+project:
+  name: "Constant speedup for unbounded-stage multirate Clos networks"
+  description: >-
+    A single internal link capacity of 81/25 suffices for all finite depths of
+    recursive multirate Clos networks with non-contracting, possibly heterogeneous
+    stage profiles. For arbitrary profiles, uniform speedup is equivalent to a
+    positive uniform lower bound on prefix expansion. We prove unit-capacity
+    space bounds, a sharp small-rate criterion, and lower bounds including 3/2
+    for the unrestricted symmetric family and an exact 4/3 for its four-port member.
+    We also give exact capacities for rate cutoffs from 1/3, a harmonic bound for
+    rates bounded away from zero, simultaneous ceiling rounding on the two port
+    trees with independent endpoint labels, the limits of such rounding along
+    arbitrary orders, and a transfer to rates in Archimedean ordered fields.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+classification:
+  arxiv: [cs.NI, math.CO, cs.DM]
+  msc2020: [05C70, 68M10, 94C15]
+
+sources:
+  - title: "Nonblocking multirate networks"
+    authors: ["Riccardo Melen", "Jonathan S. Turner"]
+    id: "https://doi.org/10.1137/0218021"
+    type: paper
+    location: "SIAM Journal on Computing 18(2), 301–313 (1989)"
+    relationship: background
+    note: >-
+      Source for the multirate switching model and the earlier logarithmic
+      speedup result. No proof from the paper is assumed as an axiom.
+    author_endorsement: not-contacted
+  - title: "Multirate Clos Networks"
+    authors: ["Jonathan S. Turner", "Riccardo Melen"]
+    id: "https://www.arl.wustl.edu/~jon.turner/pubs/2003/commMag03.pdf"
+    type: paper
+    location: "IEEE Communications Magazine 41(10), 38–44 (2003), doi:10.1109/MCOM.2003.1235593; the question is on p. 7 of the author preprint"
+    relationship: background
+    note: >-
+      Asks whether a constant speedup suffices for symmetric multirate Clos
+      networks with an unbounded number of stages. Also records the three-stage
+      condition S >= B + (n-B)/m, the three-stage case of unit_capacity_local,
+      and the earlier logarithmic bound for more stages.
+    author_endorsement: not-contacted
+  - title: "On nonblocking multirate interconnection networks"
+    authors: ["Shun-Ping Chung", "Keith W. Ross"]
+    id: "https://doi.org/10.1137/0220046"
+    type: paper
+    location: "SIAM Journal on Computing 20(4), 726-736 (1991)"
+    relationship: background
+    note: >-
+      Nonblocking conditions for multirate networks and the source of the 2n-1
+      conjecture for three-stage multirate rearrangeability.
+    author_endorsement: not-contacted
+  - title: "On multirate rearrangeable Clos networks"
+    authors: ["Ding-Zhu Du", "Biao Gao", "Frank K. Hwang", "Jeong Han Kim"]
+    id: "https://doi.org/10.1137/S0097539795284716"
+    type: paper
+    location: "SIAM Journal on Computing 28(2), 463-470 (1998)"
+    relationship: background
+    note: >-
+      Three-stage unit-capacity bound 41n/16 + O(1) and an extension to multistage
+      networks; for large n it needs less space than unit_capacity_all_rates.
+    author_endorsement: not-contacted
+  - title: "Improved bounds on nonblocking 3-stage Clos networks"
+    authors: ["José R. Correa", "Michel X. Goemans"]
+    id: "https://doi.org/10.1137/060656413"
+    type: paper
+    location: "SIAM Journal on Computing 37(3), 870-894 (2007)"
+    relationship: background
+    note: "Three-stage unit-capacity bound 2.5480n + o(n)."
+    author_endorsement: not-contacted
+  - title: "On weighted bipartite edge coloring"
+    authors: ["Arindam Khan", "Mohit Singh"]
+    id: "https://doi.org/10.4230/LIPIcs.FSTTCS.2015.136"
+    type: paper
+    location: "FSTTCS 2015, LIPIcs 45, 136-150, Theorem 2"
+    relationship: background
+    note: >-
+      Three-stage unit-capacity bound ceil(2.2223n). Applied level by level it
+      gives unit capacity at every depth with less space than the 8n/3 factor of
+      unit_capacity_all_rates.
+    author_endorsement: not-contacted
+  - title: "Prefix expansion and local ranks in recursive multirate Clos networks"
+    authors: [tonerio]
+    type: original-proof
+    location: "MONOGRAPH.md and MultirateClos/"
+    relationship: other
+    license: Apache-2.0
+    author_endorsement: n/a
+
+status:
+  scope: >-
+    Forty-one comparator targets: routing results for finite unsplittable demand
+    families with unit external budgets on both sides, and the rounding statements
+    they use or test. Radices may differ between levels but the two sides of a level
+    are paired. Network capacities are rational, and profile_field_iff and
+    fixed_field_iff transfer them to demands in Archimedean ordered fields. Rates
+    are positive except in the cutoff predicates FixedAbove, NonblockingAbove and
+    FieldFixed, where a negative cutoff also admits zero and negative rates.
+    The exact unrestricted universal constant in [3/2, 81/25] is not determined.
+    Counts exclude only the isolated statement placeholders in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: MultirateClos.heterogeneous_81_div_25
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.rearrangeablyNonblocking_81_div_25
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.sharpened_speedup_bounds
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.uniform_speedup_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.uniform_fluid_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.weak_discrepancy_exact
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.two_order_ceiling_obstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.shifted_segment_prefixes
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.two_label_discrepancy
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.heterogeneous_discrepancy
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.prefix_expansion_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.stage_expansion_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.prefix_optimized_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.profile_load_envelope
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.fixed_depth_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_of_budget
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_two_boundary
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_fourfold
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.exists_unit_expansion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.noncontracting_fluid_limit
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.prefix_cut_necessary
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.contracting_counterexample
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.strict_extension
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_local
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_half
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_front
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_cumulative
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.unit_capacity_all_rates
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.profile_harmonic_floor
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.optimal_above_third
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.fixed_rate_floor_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.four_port_cutoff_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.binary_three_stage_exact
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.fixed_radix_lower
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.heterogeneous_outer_lower
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.profile_field_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.fixed_field_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.rearrangeablyNonblocking_204_div_35
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.exists_constant_speedup
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.speedup_ge_three_halves
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: MultirateClos.constant_speedup_bounds
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+fidelity:
+  divergences: >-
+    Turner and Melen ask whether a constant speedup suffices for networks with an
+    unbounded number of stages and m = n. The submission answers this for the
+    symmetric recursive family, modelled combinatorially with one middle choice per
+    level serving both sides and no constraint at the central crossbar beyond its
+    incident links, and goes beyond the question to heterogeneous profiles.
+    Rearrangeability is offline and capacities are rational. The cutoff predicates
+    accept any rational cutoff, so a negative cutoff gives a signed-rate extension in
+    which negative rates can offset positive ones; four_port_cutoff_iff and
+    fixed_field_iff cover it.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4.36.0 and Mathlib with lake, leanchecker, Comparator, and finite rational arithmetic verification scripts.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed.
