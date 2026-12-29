@@ -1,6 +1,6 @@
 name = "multirate_clos_constant_speedup"
 version = "1.0.0"
-defaultTargets = ["MultirateClos", "Challenge", "Solution"]
+defaultTargets = ["MultirateClos", "Challenge", "Solution", "Frontier"]
 moreLeanArgs = ["-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
 
 [[require]]
@@ -19,3 +19,7 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Frontier"
+globs = ["Frontier", "Frontier.+"]

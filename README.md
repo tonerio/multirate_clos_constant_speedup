@@ -1,16 +1,24 @@
 # Constant speedup for unbounded-stage multirate Clos networks
 
-**Internal capacity `81/25 = 3.24` suffices at every finite depth**, even when the switch
-radices change from one level to the next. This assumes unit external port budgets, positive
-unsplittable rates at most one, and at least as many middle subnetworks as the radix at each
-level. A bound independent of depth answers the constant-speedup question posed by Turner and
-Melen for the symmetric case. It does not determine the optimal constant.
+**A valid arbitrary-depth family admits a common finite rearrangeable speedup if and only if
+its prefix expansion ratios `M_t / U_t` have a uniform positive lower bound** (`uniform_speedup_iff`).
+When `m l ≥ n l` at every level, **internal capacity `32388369685 / 10000000000 = 3.2388369685 < 81/25 = 3.24`
+suffices at every finite depth** ([Frontier/Upper.lean](Frontier/Upper.lean), sharpening `81/25` from
+[MultirateClos/](MultirateClos/)), assuming unit external port budgets and positive unsplittable
+rates at most one. A bound independent of depth answers the constant-speedup question posed by
+Turner and Melen for the symmetric case. Separately, for **strict dynamic insertion** in a
+symmetric three-stage network with installed routes fixed, the exact threshold at radix `n ≥ 2`
+is `1 + (n − 1) / ⌈n / 2⌉`, uniformly `3` ([Frontier/Lower.lean](Frontier/Lower.lean)).
+Unrestricted sub-3 rearrangeable routing remains open, with the symmetric rearrangeable optimum
+bracketed between `3/2` and `3.2388369685`.
 
 The [mathematical development](MONOGRAPH.md) explains the proof, the five-row rational
-certificate, the converse results and the limits of interval discrepancy. The formal interface
-is [Challenge.lean](Challenge.lean); the independent proofs are in
-[Solution.lean](Solution.lean) and [MultirateClos/](MultirateClos/). All 41 target statements
-are registered in [comparator.json](comparator.json).
+certificate, the converse results and the limits of interval discrepancy. The original 41-target
+formal interface is preserved intact in [Challenge.lean](Challenge.lean) and
+[comparator.json](comparator.json), with proofs in [Solution.lean](Solution.lean) and
+[MultirateClos/](MultirateClos/). The additive [Frontier.lean](Frontier.lean) and
+[Frontier/](Frontier/) library contains the 34-row `3.2388369685` rearrangeable certificate, the
+exact three-stage strict dynamic threshold, and method-specific charging barriers.
 
 ## Model and results
 
@@ -51,10 +59,39 @@ unbounded. The cumulative theorem works for every `α > 0`.
 
 The symmetric predicate `RearrangeablyNonblocking` is unchanged: `k ≥ 1`, `n ≥ 2`,
 `m = n`, `inner = n`, and `N = n^(k+1)`. The four original declarations, including the independent
-`204/35` argument, remain available. The unrounded price certificate gives the slightly smaller
-upper bound `10916257337/3369504600 ≈ 3.239722` in [PaidRouting.lean](MultirateClos/PaidRouting.lean).
-It is checked directly in `sharpened_speedup_bounds`. The best universal value for
-unrestricted rates remains open between `3/2` and that bound.
+`204/35` argument, remain available. The five-row unrounded price certificate gives
+`10916257337/3369504600 ≈ 3.239722` in [PaidRouting.lean](MultirateClos/PaidRouting.lean)
+(`sharpened_speedup_bounds`), and the 34-row certificate in [Frontier/Upper.lean](Frontier/Upper.lean)
+sharpens the rearrangeable upper bound to `32388369685/10000000000 = 3.2388369685`. The best
+universal rearrangeable value for unrestricted positive rates in `(0, 1]` remains open between
+`3/2` and `3.2388369685`.
+
+## Sharpened upper bound, strict dynamic insertion, and method barriers (`Frontier/`)
+
+The additive `Frontier` library keeps rearrangeable, strict dynamic, and method-specific
+quantifiers strictly separated:
+
+| Result | Main declarations in `Frontier` |
+| --- | --- |
+| Arbitrary-depth rearrangeable upper bound `32388369685 / 10000000000 = 3.2388369685 < 81/25` for `m l ≥ n l` via a 34-row rational price plan + geometric tail | `MultirateClos.Upper.profile`, `MultirateClos.Upper.symmetric`, `MultirateClos.Upper.symmetric_short` ([Frontier/Upper.lean](Frontier/Upper.lean)) |
+| Exact symmetric 3-stage **strict dynamic insertion** threshold `1 + (n − 1) / ⌈n / 2⌉` (`3 − 1/m` for `n = 2m`, uniformly `3`), plus `k = 1` embedding into `PortAdmissible` / `WithinLinkCapacity` | `Frontier.Lower.Strict.strict_iff`, `strict_eleven_fourths`, `uniform_iff`, `Witness.to_baseline`, `baseline_even_obstruction` ([Frontier/Lower.lean](Frontier/Lower.lean)) |
+| Rearrangeable capacity `3` whenever all rates are at most `341/448`, plus a 13-row bound `1451/448` and ordered-field transfer | `Frontier.Formal.three_at_341_div_448`, `thirteen_field` ([Frontier/Formal.lean](Frontier/Formal.lean)) |
+| Method-specific charging barriers (delimit specific proof schemas only; do **not** lower-bound unrestricted network capacity) | `Frontier.Formal.monotone_partition_iff` (`13/6 + 2/√3`), `price_plan_barrier` (`> 123/40`), `count_rank_barrier` (`115/36`); `MultirateClos.Upper.pricePlan_barrier` (`77/25`); `Frontier.Orthogonal.lower` / `upper` (`3061/1020`); `Frontier.NewTiers.joint_barrier` (`1207/400`) |
+
+**Strict insertion vs. rearrangeable routing (`n = 8`, 57 calls).** Split the `8` middle
+switches into two groups of `4` and reserve local port `0` at input module `0` and output
+module `1`. Across the other `7` ports, install `56` quarter-rate (`1/4`) calls: on each port
+`1 ≤ p ≤ 7`, route four `1/4` calls from input module `0` to output module `0` across middles
+`0..3`, and four `1/4` calls from input module `1` to output module `1` across middles `4..7`.
+Every used port carries load `1`, every used middle link carries `7/4`, and both reserved ports
+are empty. With installed routes frozen, a `57`th unit-rate arrival between the two reserved
+ports forces load `11/4` on at least one side of every middle switch (`strict_eleven_fourths`),
+blocking strict insertion whenever `S < 11/4`. Yet the **exact same 57 simultaneous calls**
+admit a rearranged routing at capacity **`1`**: send all four quarter-rate calls of local port
+`p` (`1 ≤ p ≤ 7`) through middle `p − 1` on each diagonal module pair, and route the unit call
+through middle `7`. Consequently, the strict dynamic lower bounds (`11/4` at `n = 8`, `3`
+uniformly) do **not** yield a rearrangeable lower bound, and unrestricted sub-3 rearrangeable
+capacity remains open.
 
 ## Relation to earlier work
 
@@ -85,10 +122,11 @@ bundled external checkers installed, run:
 ./scripts/verify-all.sh
 ```
 
-This runs the independent finite checks, `lake --wfail build`, the full declaration audit,
-`lake env leanchecker` separately on every library module and both entry modules, and
-`./scripts/verify-comparator.sh`. The latter checks the same solution export with the Lean
-kernel, `con-ron --verified` and `nanoda_bin`. For the full set of bundled checkers, also run
+This runs the independent finite checks, `lake --wfail build`, the full declaration audit across
+`MultirateClos`, `Solution`, and `Frontier`, `lake env leanchecker` separately on every library
+and entry module, and `./scripts/verify-comparator.sh`. The latter checks the 41-target solution
+export against [Challenge.lean](Challenge.lean) with the Lean kernel, `con-ron --verified` and
+`nanoda_bin`. For the full set of bundled checkers, also run
 `lake comparator --config comparator.json --paranoid`. A sandboxed Comparator run requires
 a host supporting its sandbox. Kernel acceptance alone does not establish sandbox isolation.
 
